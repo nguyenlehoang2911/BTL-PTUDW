@@ -50,13 +50,13 @@
                     include '../btl/user/hienthi/trangchu.php';
                     break;
                 case'taikhoan';
-                    include 'taikhoan.php';
+                    include '../btl/admin\chucnangchung/nguoidung/taikhoan.php';
                     break;
                 case'theloai';
-                    include 'theloai.php';
+                    include '../btl/admin\chucnangchung/theloai/theloai.php';
                     break;
                 case'truyen';
-                    include 'truyen.php';
+                    include '../btl/admin\chucnangchung/truyen/truyen.php';
                     break;
                 case'themtaikhoan';
                     include '../btl/admin\chucnangchung/nguoidung/themtaikhoan.php';
