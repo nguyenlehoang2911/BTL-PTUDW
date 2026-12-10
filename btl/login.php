@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng Nhập</title>
     <style>
-                body{
+        body{
             background-image: url('img/bg.png'); /* đường dẫn tới ảnh */
             background-repeat: no-repeat;   /* không lặp lại ảnh */
             background-size: cover;         /* ảnh phủ toàn bộ màn hình */
