@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Trang chu</h1>
+    <h1> ĐÂY LÀ CHỨC NĂNG TÌM KIẾM</h1>
 </body>
 </html>

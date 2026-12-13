@@ -6,11 +6,10 @@
     <title>Đăng Nhập</title>
     <style>
         body{
-            background-image: url('img/bg.png'); /* đường dẫn tới ảnh */
-            background-repeat: no-repeat;   /* không lặp lại ảnh */
-            background-size: cover;         /* ảnh phủ toàn bộ màn hình */
-            background-position: center;    /* căn giữa ảnh */
-
+            background-image: url("./img/bg1.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -22,7 +21,7 @@
        }
         form{
             width:40%;
-            border: 1px solid grey;
+            border: 1px solid white;
             margin:auto;
             margin-top:0px;  
             border-radius: 20px;
@@ -71,20 +70,20 @@
             padding-left: 13px;
             font-size: 17px;
        }
-       .forgot-regis{
+       .register{
             text-decoration:none;
             padding-top: 15px;
             display:flex;
             justify-content:space-around ;
             text-align: center;
-            
        }
        a{
             text-decoration: none;
-            color:grey;
-       }
-       a:hover{
-        color:white;
+            color:white;
+            display: flex;
+            align-items: center;
+            justify-content:center;
+            font-family: arial;
        }
         
     </style>
@@ -102,10 +101,8 @@
                     <input class="password" type="password" name="password" placeholder="Mật khẩu">
                 </div>
             </div>
-            <div class="forgot-regis">
-                <!-- Link đến trang đăng ký và quên mật khẩu -->
-                <a href="/btl/user/chucnang/dangky/dangky.php">Đăng Ký</a>
-                <a href="/btl/user/chucnang/quenmk/quenmk.php">Quên Mật Khẩu ?</a>        
+            <div class="register">
+                <a class="submit" href="/btl/user/chucnang/dangky/dangky.php">Đăng Ký</a>     
             </div>
             <div class="button">
                 <input class="submit" type="submit" value="Đăng nhập">
