@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         table{
             width: 100%;
@@ -23,12 +23,28 @@
             border-radius:5px;
         }
         .xoatruyen{
-            background-color: red;
+            background-color: orange;
             border-radius:5px;
+        }
+        .nhom{
+            width:90%;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:50px;
+            padding:20px 0 0 0;
         }
     </style>
 </head>
 <body>
+    <div class="nhom">
     <h1>Truyện</h1>
     <div style="margin:20px 0;">
         <a class="btn-add" href="admin.php?page_layout=themtruyen">Thêm truyện</a>
@@ -92,5 +108,11 @@
         }
     ?>
     </table>
+</div>
+     <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>

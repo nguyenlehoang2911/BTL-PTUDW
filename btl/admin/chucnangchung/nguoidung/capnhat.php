@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         .cn{
             width:20px;
@@ -55,9 +56,26 @@
             color: white;
             border-radius: 10px;
         }
+        .nhom{
+            width:90%;
+            height:700px;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:70px;
+            padding:20px 0 0 0;
+        }
     </style>
 </head>
 <body>
+    <div class="nhom">
     <?php
         $id = $_GET['id'];
         $sql = "SELECT * FROM nguoi_dung WHERE id_nguoi_dung = '$id'";
@@ -65,8 +83,8 @@
         $nguoiDung = mysqli_fetch_assoc($result);
     ?>
     <h1>Cập nhật tài khoản</h1>
-<div class="container">
-    <form action="admin.php?page_layout=capnhattaikhoan&id=<?php echo $id; ?>" method="POST">
+    <div class="container">
+        <form action="admin.php?page_layout=capnhattaikhoan&id=<?php echo $id; ?>" method="POST">
         <div class="box">
             <input type="text" name="tenDangNhap" id="thong-tin" placeholder="Ten Dang Nhap">
         </div>
@@ -88,8 +106,8 @@
         <div class="button">
             <button>Cập nhật</button>
         </div>
-    </form>
-    <?php
+        </form>
+        <?php
         if(isset($_POST['tenDangNhap']) && 
            isset($_POST['matKhau']) && 
            isset($_POST['email']) &&
@@ -115,8 +133,11 @@
                 $result = mysqli_query($conn, $sql);
 
                 if($result){
+                    echo '<script>
+                        window.location.href="admin.php?page_layout=taikhoan";
+                    </script>';
 
-                    header("location: admin.php?page_layout=taikhoan");
+                    exit;
                 }else{
                     echo "Cap nhat nguoi dung that bai";
                 }
@@ -126,7 +147,13 @@
                 echo "<p style='color: red'>Vui lòng nhập đầy đủ thông tin</p>";
             }
         }
-    ?>
-</div>
+        ?>
+    </div>
+    </div>
+     <footer>
+        <div class="footer-container">
+            <p>© 2025 Web Truyện | Designed by You</p>
+        </div>
+    </footer>
 </body>
 </html>

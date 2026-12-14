@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         table{
             width: 100%;
@@ -24,12 +24,28 @@
             border-radius:5px;
         }
         .xoa{
-            background-color:red;
+            background-color:orange;
             border-radius:5px;
+        }
+        .nhom{
+            width:90%;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:70px;
+            padding:20px 0 0 0;
         }
     </style>
 </head>
 <body>
+    <div class="nhom">
     <?php
     $sql = "SELECT 
         nd.id_nguoi_dung,
@@ -43,7 +59,7 @@
     JOIN vai_tro vt ON nd.vai_tro_id = vt.id_vai_tro";
 
     $result = mysqli_query($conn, $sql);
-?>  
+    ?>  
     <h1>Tài khoản</h1>
     <div style="margin:20px 0;">
         <a class="btn-atd" href="admin.php?page_layout=themtaikhoan">Thêm tài khoản</a>
@@ -80,5 +96,11 @@
             }
         ?>
     </table>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>© 2025 Web Truyện | Designed by You</p>
+        </div>
+    </footer>
 </body>
 </html>

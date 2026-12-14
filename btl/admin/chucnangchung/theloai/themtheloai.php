@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         .cn{
             width:20px;
@@ -67,9 +67,25 @@
             margin:0 0 0 100px;
             text-align:left;
         }
+        .nhom{
+            width:90%;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:50px;
+            padding:20px 0 0 0;
+        }
     </style>
 </head>
 <body>
+    <div class="nhom">
     <h1>Thêm thể loại</h1>
 <div class="container">
     <form action="admin.php?page_layout=themtheloai" method="POST">
@@ -94,10 +110,13 @@
                 $result = mysqli_query($conn, $sql);
 
                 if($result){
+                    echo '<script>
+                        window.location.href="admin.php?page_layout=theloai";
+                    </script>';
 
-                    header("location: admin.php?page_layout=theloai");
+                    exit;
                 }else{
-                    echo "Them nguoi dung that bai";
+                    echo "Them the loai that bai";
                 }
             }
             else{
@@ -107,5 +126,11 @@
         }
     ?>
 </div>
+    </div>
+ <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>

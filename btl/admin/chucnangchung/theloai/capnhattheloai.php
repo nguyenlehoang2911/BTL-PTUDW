@@ -1,39 +1,4 @@
 
-<?php
-    $id = $_GET['id'];
-
-    $sql = "SELECT * FROM the_loai WHERE id_the_loai = '$id'";
-    $result = mysqli_query($conn, $sql);
-    $theloai = mysqli_fetch_assoc($result);
-
-    if(isset($_POST['tentheloai']))
-    {
-        $tentheloai = $_POST['tentheloai'];
-
-        if(!empty($tentheloai))
-        {
-            $sql = "UPDATE the_loai 
-                    SET ten_the_loai = '$tentheloai'
-                    WHERE id_the_loai = '$id'";
-
-            $result = mysqli_query($conn, $sql);
-
-            if($result)
-            {
-                header("location: admin.php?page_layout=theloai");
-                exit();
-            }
-            else
-            {
-                echo "Cap nhat the loai that bai";
-            }
-        }
-        else
-        {
-            echo "<p style='color:red'>Vui long nhap ten the loai</p>";
-        }
-    }
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,7 +7,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         .cn{
             width:20px;
@@ -103,11 +68,34 @@
             margin:0 0 0 100px;
             text-align:left;
         }
+        .nhom{
+            width:90%;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:50px;
+            padding:20px 0 0 0;
+        }
     </style>
 </head>
 <body>
+    <div class="nhom">
 <h1>Cập nhật thể loại</h1>
+<?php
+    $id = $_GET['id'];
 
+    $sql = "SELECT * FROM the_loai WHERE id_the_loai = '$id'";
+    $result = mysqli_query($conn, $sql);
+    $theloai = mysqli_fetch_assoc($result);
+
+?>
 <div class="container">
     <form action="admin.php?page_layout=capnhattheloai&id=<?php echo $id; ?>" method="POST">
 
@@ -122,6 +110,43 @@
 
     </form>
 </div>
+<?php
+    if(isset($_POST['tentheloai']))
+    {
+        $tentheloai = $_POST['tentheloai'];
 
+        if(!empty($tentheloai))
+        {
+            $sql = "UPDATE the_loai 
+                    SET ten_the_loai = '$tentheloai'
+                    WHERE id_the_loai = '$id'";
+
+            $result = mysqli_query($conn, $sql);
+
+            if($result)
+            {
+                 echo '<script>
+                        window.location.href="admin.php?page_layout=theloai";
+                    </script>';
+
+                    exit;
+            }
+            else
+            {
+                echo "Cap nhat the loai that bai";
+            }
+        }
+        else
+        {
+            echo "<p style='color:red'>Vui long nhap ten the loai</p>";
+        }
+    }
+?>
+</div>
+ <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>

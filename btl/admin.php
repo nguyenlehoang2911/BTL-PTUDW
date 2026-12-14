@@ -5,22 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        body{
+            background-color:rgb(60, 60, 60);
+        }
         .cn{
-            margin: 0 0 0 1500px;
             border-radius:10px;
         }
         ul{
             list-style: none;
             display: flex;
             gap:10px;
-            background-color:red;
+            background-color:black;
             padding:20px;
         }
 
         a{
             text-decoration:none;
-            color:white;
+            color:red;
         }
+
+        header{
+            width:90%;
+            margin:auto;
+        }
+        .ko{
+            border:1px solid black;
+            border-radius:3px;
+            background-color:red;
+            color:black;
+            padding:5px;
+            margin:0 0 0 750px;
+        }
+        .ok{
+            border:1px solid black;
+            border-radius:3px;
+            background-color:red;
+            color:black;
+            padding:5px;
+        }
+
 
     </style>
 
@@ -41,6 +64,8 @@
                 <li><a href="admin.php?page_layout=taikhoan">Người dùng</a></li>
                 <li><a href="admin.php?page_layout=theloai">Thể loại</a></li>
                 <li><a href="admin.php?page_layout=truyen">Truyện</a></li>
+                <li><a class="ko" href="admin.php?page_layout=capnhatthongtin">Đổi mật khẩu</a></li>
+                <li><a class="ok" href="admin.php?page_layout=dangnhap">Đăng xuất</a></li>
                 <li><Button class="cn" onclick="doichedo()">?</Button></li>
             </ul>
         </nav>
@@ -48,22 +73,14 @@
         var chedo=true;
         function doichedo(){
             if(chedo==true){
-                document.getElementsByTagName("body")[0].style="background-color: rgb(60, 60, 60)";
-                document.getElementsByTagName("h1")[0].style="color: white";
-                var ds = document.querySelectorAll("table, tr, th, td");
-                for (var i = 0; i < ds.length; i++) {
-                    ds[i].style.border = "1px solid white";
-                    ds[i].style.color = "white";
-                }
+                document.getElementsByTagName("body")[0].style="background-color: white";
+                
+                
                 chedo=false;
             }else{
-                document.getElementsByTagName("body")[0].style="background-color: white";
-                document.getElementsByTagName("h1")[0].style="color: black";
-                var ds = document.querySelectorAll("table, tr, th, td");
-                for (var i = 0; i < ds.length; i++) {
-                    ds[i].style.border = "1px solid black";
-                    ds[i].style.color = "black";
-                }
+                
+                document.getElementsByTagName("body")[0].style="background-color: rgb(60, 60, 60)";
+                
                 chedo=true;
             }
         }
@@ -114,7 +131,7 @@
                 case'capnhattheloai';
                     include '../btl/admin\chucnangchung/theloai/capnhattheloai.php';
                     break;
-
+                
             }
         }
     ?>

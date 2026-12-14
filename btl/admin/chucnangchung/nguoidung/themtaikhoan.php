@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         .cn{
             width:20px;
@@ -67,9 +67,27 @@
             margin:0 0 0 100px;
             text-align:left;
         }
+        .nhom{
+            width:90%;
+            height:600px;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            text-align: center;
+            background-color:black;
+            color:white;
+            height:50px;
+            padding:20px 0 0 0;
+        }
+        
     </style>
 </head>
 <body>
+    <div class="nhom">
      <?php
         $sql_vaitro = "SELECT * FROM vai_tro";
         $result_vaitro = mysqli_query($conn, $sql_vaitro);
@@ -155,6 +173,12 @@
             }
         }
     ?>
-</div>
+    </div>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>

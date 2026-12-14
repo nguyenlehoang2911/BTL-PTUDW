@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:white;
+            background-color:rgb(60, 60, 60);
         }
         .cn{
             width:20px;
@@ -18,7 +18,7 @@
         }
         form{
             width: 500px;
-            height: 800px;
+            height: 820px;
             margin: auto;
             text-align: center;
             border: 1px solid black;
@@ -67,9 +67,26 @@
             margin:0 0 0 100px;
             text-align:left;
         }
+        .nhom{
+            width:90%;
+            margin:auto;
+            height:920px;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:50px;
+            padding:20px 0 0 0;
+        }
     </style>
 </head>
 <body>
+    <div class="nhom">
     <?php
         $id = $_GET['id'];
     ?>
@@ -251,5 +268,11 @@
             }
     ?>
 </div>
+</div>
+ <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>
