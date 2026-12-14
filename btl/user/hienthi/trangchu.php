@@ -31,7 +31,7 @@
                         while($truyen = mysqli_fetch_array($result_truyen)) {
                     ?>
                     <div class="truyen">
-                        <a href="user.php?page_layout=chitiettruyen&id=<?php echo $truyen['id']; ?>" class="link-truyen">
+                        <a href="user.php?page_layout=chitiettruyen&id=<?php echo $truyen['id_truyen']; ?>" class="link-truyen">
                         <div class="anh">
                             <img class="poster" src="../btl/<?php echo $truyen['poster'] ?>" alt="">
                         </div>

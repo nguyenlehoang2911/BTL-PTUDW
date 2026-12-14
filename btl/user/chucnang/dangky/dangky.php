@@ -8,7 +8,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng ký</title>
-    <link rel="stylesheet" href="register.css">
+    <style>
+        body{
+        background-image: url("../../../img/bg1.jpg"); /* đường dẫn tới ảnh */
+        background-repeat: no-repeat;   /* không lặp lại ảnh */
+        background-size: cover;         /* ảnh phủ toàn bộ màn hình */
+        background-position: center;    /* căn giữa ảnh */
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;    
+       }
+       .register-box{
+            width:1000px;
+            margin:auto;
+       }
+        form{
+            width:40%;
+            border: 2px solid white;
+            margin:auto;
+            padding-top:40px;
+            height:650px; 
+            margin-top: 50px;  
+            border-radius: 20px;
+        }
+        .register{
+            display: flex;
+            flex-direction: column;   
+            align-items: center;      
+            justify-content: center;  
+            gap:10px;
+            margin-top:50px; 
+       }
+        .button{
+            text-align: center;
+            margin-top:20px
+            
+        }
+        .submit{
+            background-color: #F58220;
+            border:none;
+            width:311px;
+            height:44px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 30px;
+            color:white;
+        }
+        .submit:hover{
+            background-color:rgb(255, 115, 0);
+            cursor: pointer;        
+        }
+        .name{
+            color:white;
+        }
+        .username{
+            width:300px;
+            height:40px;
+            border:none;
+            border-radius: 30px;
+            padding-left: 13px;
+            font-size: 17px;
+       }
+       .password{
+            width:300px;
+            height:40px;
+            border:none;
+            border-radius: 30px;
+            padding-left: 13px;
+            font-size: 17px;  
+       }
+       .email{
+            width:300px;
+            height:40px;
+            border:none;
+            border-radius: 30px;
+            padding-left: 13px;
+            font-size: 17px;   
+       }
+       .sdt{
+            width:300px;
+            height:40px;
+            border:none;
+            border-radius: 30px;
+            padding-left: 13px;
+            font-size: 17px;      
+       }
+       .date{
+            width:300px;
+            height:40px;
+            border:none;
+            border-radius: 30px;
+            padding-left: 13px;
+            font-size: 17px;      
+       }
+    </style>
 </head>
 <body>
     <main>
@@ -87,7 +182,10 @@
                         $result_nguoi_dung = mysqli_query($conn, $sql_nguoi_dung);
 
                         if($result_nguoi_dung){
-                            header("location:../../../login.php");
+                            echo "<script>
+                                alert('Đăng ký thành công!');
+                                window.location.href = '../../../login.php';
+                            </script>";
                         }else{
                             echo "Đăng ký thất bại";
                         }

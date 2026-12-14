@@ -145,7 +145,7 @@
                     // Lưu username, id và vai trò vào session
                     $_SESSION["username"] = $tenDangNhap;
                     $_SESSION["vai_tro_id"] = $row['vai_tro_id'];
-                    $_SESSION["user_id"]   = $row['id'];
+                    $_SESSION["user_id"]   = $row['id_nguoi_dung'];
 
 
                     // Chuyển hướng theo vai trò

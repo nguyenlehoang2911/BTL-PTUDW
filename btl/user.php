@@ -1,7 +1,11 @@
 <?php
-    include('connect.php');
-
-?>
+        session_start();
+        if(!isset($_SESSION["username"]) || $_SESSION['vai_tro_id'] == '1'){
+            header('location: login.php');
+            exit();
+        }
+        include('connect.php');
+    ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -223,11 +227,11 @@
                     <!-- Chức năng -->
                     <div class="chucnang">
                         <div>
-                            <button type="button" class="nguoidung" onclick=""</button>
-                            <!-- window.location='user.php?page_layout=thongtin&id=<?php echo $_SESSION['user_id']?>'"><?php echo $_SESSION["username"]?> -->
+                            <button type="button" class="nguoidung" onclick="window.location.href='user.php?page_layout=thongtin&id=<?php echo $_SESSION['user_id'] ?>'">
+                                <?php echo $_SESSION["username"] ?>
+                            </button>
                         </div>
                         <div>
-                            <!-- <button class="dangnhap" onclick="">Đăng Xuất</button> -->
                              <button type="button" class="dangxuat" onclick="window.location.href='user.php?page_layout=dangxuat'">Đăng Xuất</button>
                         </div>
                        
@@ -255,30 +259,20 @@
                     include "./user/chucnang/timkiem/timkiem.php";
                     break;
                 case 'chitiettruyen':
-                    include "./user/chucnang/chitiettruyen.php";
+                    include "./user/hienthi/chitiettruyen.php";
                     break;
                 case 'thongtin':
                     include "./user/chucnang/thongtin/thongtin.php";
                     break;
                 case 'doimatkhau':
-                    include "./user/chucnang/doimatkhau/doimatkhau.php";
-                    break;
-                case 'themtruyen':
-                    include "./user/chucnang/truyen/themtruyen.php";
-                    break;
-                case 'capnhattruyen':
-                    include "./user/chucnang/truyen/capnhat.php";
-                    break;
-                case 'xemtruyen':
-                    include "./user/chucnang/thongtin/hienthi.php";
-                    break;
-                case 'xoatruyen':
-                    include "./user/chucnang/truyen/xoatruyen.php";
+                    include "./user/chucnang/capnhatthongtin/capnhatthongtin.php";
                     break;
                 case 'dangxuat':
                     session_unset();
                     session_destroy();
-                    header('location: login.php');
+                    echo "<script>
+                        window.location.href = 'login.php';
+                    </script>";
             }
         }else{
             include "./user/hienthi/trangchu.php";

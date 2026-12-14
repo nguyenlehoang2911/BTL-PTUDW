@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['username']) || $_SESSION['vai_tro_id'] !== '1') {
+    header('Location: login.php');
+    exit();
+}
+
+include('connect.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -49,14 +60,6 @@
 
 </head>
 <body>
-
-    <?php
-        session_start();
-        if(isset($_SESSION['dangnhap'])){
-            header("location: admin.php" && $_SESSION['dangnhap']=="thanhcong");
-        }
-        include 'connect.php';
-    ?>
     <header>
         <nav>
             <ul>
