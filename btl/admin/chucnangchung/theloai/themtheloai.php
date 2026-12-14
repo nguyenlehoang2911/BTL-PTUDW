@@ -6,6 +6,7 @@
     <title>Document</title>
     <style>
         body{
+            background-color:rgb(179, 178, 178);
         }
         .container{
             height: 400px;
@@ -17,7 +18,7 @@
             text-align: center;
             border: 1px solid black;
             border-radius: 10px;
-            background-color: wheat;
+            background-color: orange;
         }
         .button{
             
@@ -52,7 +53,7 @@
     </style>
 </head>
 <body>
-    <h1>Them The Loai</h1>
+    <h1>Thêm thể loại</h1>
 <div class="container">
     <form action="admin.php?page_layout=themtheloai" method="POST">
         <div class="box">

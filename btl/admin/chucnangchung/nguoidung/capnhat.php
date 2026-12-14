@@ -6,6 +6,7 @@
     <title>Document</title>
     <style>
         body{
+            background-color: rgb(179, 178, 178);
         }
         .container{
             height: 400px;
@@ -17,7 +18,7 @@
             text-align: center;
             border: 1px solid black;
             border-radius: 10px;
-            background-color: wheat;
+            background-color: orange;
         }
         .button{
             
@@ -58,7 +59,7 @@
         $result = mysqli_query($conn,$sql);
         $nguoiDung = mysqli_fetch_assoc($result);
     ?>
-    <h1>cap nhat tai khoan</h1>
+    <h1>Cập nhật tài khoản</h1>
 <div class="container">
     <form action="admin.php?page_layout=capnhattaikhoan&id=<?php echo $id; ?>" method="POST">
         <div class="box">
@@ -80,7 +81,7 @@
             <input type="text" name="vaitro" id="thong-tin" placeholder="Vai tro">
         </div>
         <div class="button">
-            <button>Cap nhat</button>
+            <button>Cập nhật</button>
         </div>
     </form>
     <?php

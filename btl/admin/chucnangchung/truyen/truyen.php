@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        body{
+            background-color:rgb(179, 178, 178);
+        }
         table{
             width: 100%;
         }
@@ -12,11 +15,11 @@
             border: 1px solid black;
         }
         .btn-add{
-            background-color: green;
+            background-color:  #2fa4e7;
             padding: 10px;
         }
         .capnhattruyen{
-            background-color: green;
+            background-color:  #2fa4e7;
             border-radius:5px;
         }
         .xoatruyen{
@@ -26,9 +29,9 @@
     </style>
 </head>
 <body>
-    <h1>Truyen</h1>
+    <h1>Truyện</h1>
     <div style="margin:20px 0;">
-        <a class="btn-add" href="admin.php?page_layout=themphim">Them Truyen</a>
+        <a class="btn-add" href="admin.php?page_layout=themtruyen">Thêm truyện</a>
     </div>
     <?php
        $sql = "SELECT 
@@ -47,23 +50,23 @@
         JOIN loai_truyen lt ON t.loai_truyen_id = lt.id_loai_truyen
         JOIN the_loai tl ON t.the_loai_id = tl.id_the_loai";
 
-$result = mysqli_query($conn, $sql);
+        $result = mysqli_query($conn, $sql);
     ?>
 
     <table>
         <tr>
             <th>ID</th>
-            <th>Ten truyen</th>
-            <th>Loai truyen</th>
-            <th>Ma truyen</th>
-            <th>Ngay xuat ban</th>
-            <th>Noi dung</th>
-            <th>poster</th>
-            <th>The loai</th>
-            <th>Tac gia</th>
-            <th>Do tuoi</th>
-            <th>Duong dan</th>
-            <th>Chuc nang</th>
+            <th>Tên truyện</th>
+            <th>Loại truyện</th>
+            <th>Mã truyện</th>
+            <th>Ngày xuất bản</th>
+            <th>Nội dung</th>
+            <th>Poster</th>
+            <th>Thể loại</th>
+            <th>Tác giả</th>
+            <th>Dộ tuổi</th>
+            <th>Đường dẫn</th>
+            <th>Chức năng</th>
         </tr>
     <?php
         while($row = mysqli_fetch_array($result)){
@@ -81,8 +84,8 @@ $result = mysqli_query($conn, $sql);
             <td><?php echo $row['do_tuoi']?></td>
             <td><?php echo $row['duong_dan']?></td>
             <td>
-                <a href="admin.php?page_layout=capnhattruyen&id=<?php echo $row['id_truyen']?>" class="capnhattruyen">Cap nhat</a>
-                <a href="admin.php?page_layout=xoatruyen&id=<?php echo $row['id_truyen']?>" class="xoatruyen">Xoa</a>
+                <a href="admin.php?page_layout=capnhattruyen&id=<?php echo $row['id_truyen']?>" class="capnhattruyen">Cập nhật</a>
+                <a href="admin.php?page_layout=xoatruyen&id=<?php echo $row['id_truyen']?>" class="xoatruyen">Xóa</a>
             </td>
         </tr>
     <?php

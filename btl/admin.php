@@ -9,7 +9,7 @@
             list-style: none;
             display: flex;
             gap:10px;
-            background-color:blue;
+            background-color:red;
             padding:20px;
         }
 
@@ -33,10 +33,10 @@
     <header>
         <nav>
             <ul>
-                <li><a href="admin.php?page_layout=trangchu">Trang Chu</a></li>
-                <li><a href="admin.php?page_layout=taikhoan">Nguoi dung</a></li>
-                <li><a href="admin.php?page_layout=theloai">The loai</a></li>
-                <li><a href="admin.php?page_layout=truyen">Truyen</a></li>
+                <li><a href="admin.php?page_layout=trangchu">Trang chủ</a></li>
+                <li><a href="admin.php?page_layout=taikhoan">Người dùng</a></li>
+                <li><a href="admin.php?page_layout=theloai">Thể loại</a></li>
+                <li><a href="admin.php?page_layout=truyen">Truyện</a></li>
             </ul>
         </nav>
     </header>

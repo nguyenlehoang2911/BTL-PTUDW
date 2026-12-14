@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        body{
+            background-color:rgb(179, 178, 178);
+        }
         table{
             width: 100%;
         }
@@ -12,12 +15,12 @@
             border: 1px solid black;
         }
         .btn-atd{
-            background-color:green;
+            background-color: #2fa4e7;
             padding:10px;
         
         }
         .capnhat{
-            background-color:green;
+            background-color: #2fa4e7;
             border-radius:5px;
         }
         .xoa{
@@ -27,9 +30,9 @@
     </style>
 </head>
 <body>
-    <h1>The loai</h1>
+    <h1>Thể loại</h1>
     <div style="margin:20px 0;">
-        <a class="btn-atd" href="admin.php?page_layout=themtheloai">Them the loai</a>
+        <a class="btn-atd" href="admin.php?page_layout=themtheloai">Thêm thể loại</a>
     </div>
     <?php
         $sql ="select * from the_loai";
@@ -39,8 +42,8 @@
     <table>
         <tr>
             <th>ID</th>
-            <th>The Loai</th>
-           <th>Chuc nang</th>
+            <th>Thể loại</th>
+            <th>Chức năng</th>
         </tr>
         <?php
             while($row= mysqli_fetch_array($result)){
@@ -49,8 +52,8 @@
             <td><?php echo $row['id_the_loai']?></td>
             <td><?php echo $row['ten_the_loai']?></td>
             <td>
-                <a class="capnhat" href= "admin.php?page_layout=capnhattheloai&id=<?php echo $row['id_the_loai']?>" >Cap nhat</a>
-                <a class="xoa" href= "admin.php?page_layout=xoatheloai&id=<?php echo $row['id_the_loai']?>" >Xoa</a>
+                <a class="capnhat" href= "admin.php?page_layout=capnhattheloai&id=<?php echo $row['id_the_loai']?>" >Cập nhật</a>
+                <a class="xoa" href= "admin.php?page_layout=xoatheloai&id=<?php echo $row['id_the_loai']?>" >Xóa</a>
             </td>
         </tr>
         <?php
