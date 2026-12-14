@@ -6,14 +6,19 @@
     <title>Document</title>
     <style>
         body{
-            background-color:rgb(179, 178, 178);
+            background-color:white;
+        }
+        .cn{
+            width:20px;
+            height:20px;
+            background-color:white;
         }
         .container{
             height: 400px;
         }
         form{
             width: 500px;
-            height: 150px;
+            height: 200px;
             margin: auto;
             text-align: center;
             border: 1px solid black;
@@ -27,7 +32,7 @@
         #thong-tin{
             width: 300px;
             height: 30px;
-            margin-top: 30px;
+            margin-bottom:20px;
             border-radius: 5px;
         }
         #gioi-tinh{
@@ -50,12 +55,25 @@
             color: white;
             border-radius: 10px;
         }
+        select{
+            width: 310px;
+            height: 40px;
+            margin:0 0 20px 0;
+            text-align: center;
+            border: 1px solid black;    
+            border-radius: 5px;        
+        }
+        p{
+            margin:0 0 0 100px;
+            text-align:left;
+        }
     </style>
 </head>
 <body>
     <h1>Thêm thể loại</h1>
 <div class="container">
     <form action="admin.php?page_layout=themtheloai" method="POST">
+        <p>Tên thể loại</p>
         <div class="box">
             <input type="text" name="tentheloai" id="thong-tin" placeholder="Ten the loai">
         </div>

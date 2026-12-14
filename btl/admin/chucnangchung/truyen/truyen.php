@@ -6,7 +6,7 @@
     <title>Document</title>
     <style>
         body{
-            background-color:rgb(179, 178, 178);
+            background-color:white;
         }
         table{
             width: 100%;
