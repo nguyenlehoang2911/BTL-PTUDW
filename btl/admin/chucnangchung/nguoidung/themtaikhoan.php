@@ -162,7 +162,11 @@
 
                 if($result){
 
-                    header("location: admin.php?page_layout=taikhoan");
+                    echo '<script>
+                        window.location.href="admin.php?page_layout=taikhoan";
+                    </script>';
+
+                    exit;
                 }else{
                     echo "Them nguoi dung that bai";
                 }

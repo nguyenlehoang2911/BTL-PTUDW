@@ -41,7 +41,7 @@ include('connect.php');
         }
         .ko{
             border:1px solid black;
-            border-radius:3px;
+            border-radius:7px;
             background-color:red;
             color:black;
             padding:5px;
@@ -49,7 +49,7 @@ include('connect.php');
         }
         .ok{
             border:1px solid black;
-            border-radius:3px;
+            border-radius:7px;
             background-color:red;
             color:black;
             padding:5px;
@@ -68,7 +68,7 @@ include('connect.php');
                 <li><a href="admin.php?page_layout=theloai">Thể loại</a></li>
                 <li><a href="admin.php?page_layout=truyen">Truyện</a></li>
                 <li><a class="ko" href="admin.php?page_layout=capnhatthongtin">Đổi mật khẩu</a></li>
-                <li><a class="ok" href="admin.php?page_layout=dangnhap">Đăng xuất</a></li>
+                <li><a class="ok" href="login.php">Đăng xuất</a></li>
                 <li><Button class="cn" onclick="doichedo()">?</Button></li>
             </ul>
         </nav>
@@ -134,7 +134,9 @@ include('connect.php');
                 case'capnhattheloai';
                     include '../btl/admin\chucnangchung/theloai/capnhattheloai.php';
                     break;
-                
+                case'capnhatthongtin';
+                    include '../btl/user/chucnang/capnhatthongtin/capnhatthongtin.php';
+                    break;
             }
         }
     ?>

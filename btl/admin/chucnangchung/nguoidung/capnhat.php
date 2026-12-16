@@ -19,7 +19,7 @@
         }
         form{
             width: 500px;
-            height: 500px;
+            height: 540px;
             margin: auto;
             text-align: center;
             border: 1px solid black;
@@ -30,10 +30,14 @@
             
             margin: auto;
         }
+        p{
+            margin:10px 0 0 100px;
+            text-align:left;
+        }
         #thong-tin{
             width: 300px;
             height: 30px;
-            margin-top: 30px;
+            margin:0 0 10px 0;
             border-radius: 5px;
         }
         #gioi-tinh{
@@ -69,39 +73,70 @@
             background-color:black;
             color:white;
             text-align:center;
-            height:70px;
+            height:50px;
             padding:20px 0 0 0;
         }
+        select{
+            width: 310px;
+            height: 40px;
+            margin:0 0 20px 0;
+            text-align: center;
+            border: 1px solid black;    
+            border-radius: 5px;        
+        }
+        
     </style>
 </head>
 <body>
     <div class="nhom">
+         <?php
+        $sql_vaitro = "SELECT * FROM vai_tro";
+        $result_vaitro = mysqli_query($conn, $sql_vaitro);
+    ?>
     <?php
         $id = $_GET['id'];
         $sql = "SELECT * FROM nguoi_dung WHERE id_nguoi_dung = '$id'";
         $result = mysqli_query($conn,$sql);
         $nguoiDung = mysqli_fetch_assoc($result);
+
     ?>
     <h1>Cập nhật tài khoản</h1>
     <div class="container">
         <form action="admin.php?page_layout=capnhattaikhoan&id=<?php echo $id; ?>" method="POST">
         <div class="box">
-            <input type="text" name="tenDangNhap" id="thong-tin" placeholder="Ten Dang Nhap">
+            <p>Tên đăng nhập</p>
+           <input type="text" name="tenDangNhap" id="thong-tin" value="<?php echo $nguoiDung['ten_dang_nhap']; ?>">
         </div>
         <div class="box">
-            <input type="text" name="matKhau" id="thong-tin"placeholder="Mat Khau">
+            <p>Mật khẩu</p>
+            <input type="text" name="matKhau" id="thong-tin" value="<?php echo $nguoiDung['mat_khau']; ?>">
         </div>
         <div class="box">
-            <input type="email" name="email" id="thong-tin" placeholder="Email">
+            <p>Email</p>
+           <input type="text" name="email" id="thong-tin" value="<?php echo $nguoiDung['email']; ?>">
         </div>
         <div class="box">
-            <input type="date" name="ngaySinh" id="thong-tin" placeholder="Ngay Sinh">
+            <p>Ngày sinh</p>
+            <input type="date" name="ngaySinh" id="thong-tin" value="<?php echo $nguoiDung['ngay_sinh']; ?>">
         </div>
         <div class="box">
-            <input type="text" name="soDienThoai" id="thong-tin" placeholder="So Dien Thoai">
+            <p>Số điện thoại</p>
+            <input type="text" name="soDienThoai" id="thong-tin" value="<?php echo $nguoiDung['so_dien_thoai']; ?>">
         </div>
-        <div class="box">
-            <input type="text" name="vaitro" id="thong-tin" placeholder="Vai tro">
+       <div class="box">
+            <p>Vai trò</p>
+            <select name="vaitro" id="vai_tro">
+                <?php
+                    while($row = mysqli_fetch_array($result_vaitro))
+                    {
+                ?>
+                    <option value="<?php echo $row['id_vai_tro']; ?>">
+                        <?php echo $row['ten_vai_tro']; ?>
+                    </option>
+                <?php
+                    }
+                ?>
+            </select>
         </div>
         <div class="button">
             <button>Cập nhật</button>
@@ -152,7 +187,7 @@
     </div>
      <footer>
         <div class="footer-container">
-            <p>© 2025 Web Truyện | Designed by You</p>
+            <c>© 2025 Web Truyện | Designed by You</c>
         </div>
     </footer>
 </body>
