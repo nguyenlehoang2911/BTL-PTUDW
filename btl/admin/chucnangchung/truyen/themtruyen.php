@@ -97,7 +97,7 @@
     ?>
     <h1>Thêm truyện</h1>
 <div class="container">
-    <form action="admin.php?page_layout=themtruyen" method="POST" enctype="multipart/form-data">
+    <form action="index.php?page_layout=themtruyen" method="POST" enctype="multipart/form-data">
         <div class="box">
             <p>Tên truyện</p>
             <input type="text" name="tentruyen" id="thong-tin" placeholder="Ten Truyen">
@@ -257,7 +257,7 @@
 
                 if($result){
                     echo '<script>
-                        window.location.href="admin.php?page_layout=truyen";
+                        window.location.href="index.php?page_layout=truyen";
                         </script>';
                     exit;
                 }else{

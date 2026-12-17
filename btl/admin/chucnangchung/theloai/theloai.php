@@ -49,7 +49,7 @@
     <div class="nhom">
     <h1>Thể loại</h1>
     <div style="margin:20px 0;">
-        <a class="btn-atd" href="admin.php?page_layout=themtheloai">Thêm thể loại</a>
+        <a class="btn-atd" href="index.php?page_layout=themtheloai">Thêm thể loại</a>
     </div>
     <?php
         $sql ="select * from the_loai";
@@ -69,8 +69,8 @@
             <td><?php echo $row['id_the_loai']?></td>
             <td><?php echo $row['ten_the_loai']?></td>
             <td>
-                <a class="capnhat" href= "admin.php?page_layout=capnhattheloai&id=<?php echo $row['id_the_loai']?>" >Cập nhật</a>
-                <a class="xoa" href= "admin.php?page_layout=xoatheloai&id=<?php echo $row['id_the_loai']?>" >Xóa</a>
+                <a class="capnhat" href= "index.php?page_layout=capnhattheloai&id=<?php echo $row['id_the_loai']?>" >Cập nhật</a>
+                <a class="xoa" href= "index.php?page_layout=xoatheloai&id=<?php echo $row['id_the_loai']?>" >Xóa</a>
             </td>
         </tr>
         <?php

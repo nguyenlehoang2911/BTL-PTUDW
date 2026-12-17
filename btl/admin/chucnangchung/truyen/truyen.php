@@ -47,7 +47,7 @@
     <div class="nhom">
     <h1>Truyện</h1>
     <div style="margin:20px 0;">
-        <a class="btn-add" href="admin.php?page_layout=themtruyen">Thêm truyện</a>
+        <a class="btn-add" href="index.php?page_layout=themtruyen">Thêm truyện</a>
     </div>
     <?php
        $sql = "SELECT 
@@ -100,8 +100,8 @@
             <td><?php echo $row['do_tuoi']?></td>
             <td><?php echo $row['duong_dan']?></td>
             <td>
-                <a href="admin.php?page_layout=capnhattruyen&id=<?php echo $row['id_truyen']?>" class="capnhattruyen">Cập nhật</a>
-                <a href="admin.php?page_layout=xoatruyen&id=<?php echo $row['id_truyen']?>" class="xoatruyen">Xóa</a>
+                <a href="index.php?page_layout=capnhattruyen&id=<?php echo $row['id_truyen']?>" class="capnhattruyen">Cập nhật</a>
+                <a href="index.php?page_layout=xoatruyen&id=<?php echo $row['id_truyen']?>" class="xoatruyen">Xóa</a>
             </td>
         </tr>
     <?php

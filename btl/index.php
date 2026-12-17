@@ -41,7 +41,7 @@ include('connect.php');
         }
         .ko{
             border:1px solid black;
-            border-radius:7px;
+            border-radius:3px;
             background-color:red;
             color:black;
             padding:5px;
@@ -49,7 +49,7 @@ include('connect.php');
         }
         .ok{
             border:1px solid black;
-            border-radius:7px;
+            border-radius:3px;
             background-color:red;
             color:black;
             padding:5px;
@@ -63,12 +63,10 @@ include('connect.php');
     <header>
         <nav>
             <ul>
-                <li><a href="admin.php?page_layout=trangchu">Trang chủ</a></li>
-                <li><a href="admin.php?page_layout=taikhoan">Người dùng</a></li>
-                <li><a href="admin.php?page_layout=theloai">Thể loại</a></li>
-                <li><a href="admin.php?page_layout=truyen">Truyện</a></li>
-                <li><a class="ko" href="admin.php?page_layout=capnhatthongtin">Đổi mật khẩu</a></li>
-                <li><a class="ok" href="login.php">Đăng xuất</a></li>
+                <li><a href="index.php?page_layout=taikhoan">Người dùng</a></li>
+                <li><a href="index.php?page_layout=theloai">Thể loại</a></li>
+                <li><a href="index.php?page_layout=truyen">Truyện</a></li>
+                <li><a class="ok" href="index.php?page_layout=dangxuat">Đăng xuất</a></li>
                 <li><Button class="cn" onclick="doichedo()">?</Button></li>
             </ul>
         </nav>
@@ -95,9 +93,6 @@ include('connect.php');
         if(isset($_GET['page_layout'])){
             $page= $_GET['page_layout'];
             switch($page){
-                case'trangchu';
-                    include '../btl/user/hienthi/trangchu.php';
-                    break;
                 case'taikhoan';
                     include '../btl/admin\chucnangchung/nguoidung/taikhoan.php';
                     break;
@@ -134,9 +129,13 @@ include('connect.php');
                 case'capnhattheloai';
                     include '../btl/admin\chucnangchung/theloai/capnhattheloai.php';
                     break;
-                case'capnhatthongtin';
-                    include '../btl/user/chucnang/capnhatthongtin/capnhatthongtin.php';
-                    break;
+                case 'dangxuat':
+                    session_unset();
+                    session_destroy();
+                    echo "<script>
+                        window.location.href = 'login.php';
+                    </script>";
+                
             }
         }
     ?>

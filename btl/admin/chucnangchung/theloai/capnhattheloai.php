@@ -97,7 +97,7 @@
 
 ?>
 <div class="container">
-    <form action="admin.php?page_layout=capnhattheloai&id=<?php echo $id; ?>" method="POST">
+    <form action="index.php?page_layout=capnhattheloai&id=<?php echo $id; ?>" method="POST">
 
         <div class="box">
             <p>Tên thể loại</p>
@@ -126,7 +126,7 @@
             if($result)
             {
                  echo '<script>
-                        window.location.href="admin.php?page_layout=theloai";
+                        window.location.href="index.php?page_layout=theloai";
                     </script>';
 
                     exit;

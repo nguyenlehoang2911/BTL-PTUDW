@@ -62,7 +62,7 @@
     ?>  
     <h1>Tài khoản</h1>
     <div style="margin:20px 0;">
-        <a class="btn-atd" href="admin.php?page_layout=themtaikhoan">Thêm tài khoản</a>
+        <a class="btn-atd" href="index.php?page_layout=themtaikhoan">Thêm tài khoản</a>
     </div>
     
     <table>
@@ -88,8 +88,8 @@
             <td><?php echo $row['so_dien_thoai']?></td>
             <td><?php echo $row['ten_vai_tro']?></td>
             <td>
-                <a class="capnhat" href= "admin.php?page_layout=capnhattaikhoan&id=<?php echo $row['id_nguoi_dung']?>" >Cập nhật</a>
-                <a class="xoa" href= "admin.php?page_layout=xoataikhoan&id=<?php echo $row['id_nguoi_dung']?>" >Xóa</a>
+                <a class="capnhat" href= "index.php?page_layout=capnhattaikhoan&id=<?php echo $row['id_nguoi_dung']?>" >Cập nhật</a>
+                <a class="xoa" href= "index.php?page_layout=xoataikhoan&id=<?php echo $row['id_nguoi_dung']?>" >Xóa</a>
             </td>
         </tr>
         <?php

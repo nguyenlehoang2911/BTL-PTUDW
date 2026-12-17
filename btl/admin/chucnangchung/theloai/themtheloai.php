@@ -88,7 +88,7 @@
     <div class="nhom">
     <h1>Thêm thể loại</h1>
 <div class="container">
-    <form action="admin.php?page_layout=themtheloai" method="POST">
+    <form action="index.php?page_layout=themtheloai" method="POST">
         <p>Tên thể loại</p>
         <div class="box">
             <input type="text" name="tentheloai" id="thong-tin" placeholder="Ten the loai">
@@ -111,7 +111,7 @@
 
                 if($result){
                     echo '<script>
-                        window.location.href="admin.php?page_layout=theloai";
+                        window.location.href="index.php?page_layout=theloai";
                     </script>';
 
                     exit;

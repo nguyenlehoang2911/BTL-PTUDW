@@ -264,7 +264,7 @@
                 case 'thongtin':
                     include "./user/chucnang/thongtin/thongtin.php";
                     break;
-                case 'doimatkhau':
+                case 'capnhatthongtin':
                     include "./user/chucnang/capnhatthongtin/capnhatthongtin.php";
                     break;
                 case 'dangxuat':

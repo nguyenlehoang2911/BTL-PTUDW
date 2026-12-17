@@ -151,7 +151,7 @@
                     // Chuyển hướng theo vai trò
                     if ($_SESSION["vai_tro_id"] == "1") {
                         // Admin
-                        header('Location: admin.php');
+                        header('Location: index.php?page_layout=truyen');
                     } else if ($_SESSION["vai_tro_id"] !== "1") {
                         // User bình thường
                         header('Location: user.php?page_layout=trangchu');
