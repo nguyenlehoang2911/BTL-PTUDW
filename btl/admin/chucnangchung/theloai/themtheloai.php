@@ -6,18 +6,24 @@
     <title>Document</title>
     <style>
         body{
+            background-color:rgb(60, 60, 60);
+        }
+        .cn{
+            width:20px;
+            height:20px;
+            background-color:white;
         }
         .container{
             height: 400px;
         }
         form{
             width: 500px;
-            height: 150px;
+            height: 200px;
             margin: auto;
             text-align: center;
             border: 1px solid black;
             border-radius: 10px;
-            background-color: wheat;
+            background-color: orange;
         }
         .button{
             
@@ -26,7 +32,7 @@
         #thong-tin{
             width: 300px;
             height: 30px;
-            margin-top: 30px;
+            margin-bottom:20px;
             border-radius: 5px;
         }
         #gioi-tinh{
@@ -49,12 +55,41 @@
             color: white;
             border-radius: 10px;
         }
+        select{
+            width: 310px;
+            height: 40px;
+            margin:0 0 20px 0;
+            text-align: center;
+            border: 1px solid black;    
+            border-radius: 5px;        
+        }
+        p{
+            margin:0 0 0 100px;
+            text-align:left;
+        }
+        .nhom{
+            width:90%;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            background-color:black;
+            color:white;
+            text-align:center;
+            height:50px;
+            padding:20px 0 0 0;
+        }
     </style>
 </head>
 <body>
-    <h1>Them The Loai</h1>
+    <div class="nhom">
+    <h1>Thêm thể loại</h1>
 <div class="container">
-    <form action="admin.php?page_layout=themtheloai" method="POST">
+    <form action="index.php?page_layout=themtheloai" method="POST">
+        <p>Tên thể loại</p>
         <div class="box">
             <input type="text" name="tentheloai" id="thong-tin" placeholder="Ten the loai">
         </div>
@@ -75,10 +110,13 @@
                 $result = mysqli_query($conn, $sql);
 
                 if($result){
+                    echo '<script>
+                        window.location.href="index.php?page_layout=theloai";
+                    </script>';
 
-                    header("location: admin.php?page_layout=theloai");
+                    exit;
                 }else{
-                    echo "Them nguoi dung that bai";
+                    echo "Them the loai that bai";
                 }
             }
             else{
@@ -88,5 +126,11 @@
         }
     ?>
 </div>
+    </div>
+ <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>

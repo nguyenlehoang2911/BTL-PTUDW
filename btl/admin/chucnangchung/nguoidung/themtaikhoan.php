@@ -6,18 +6,24 @@
     <title>Document</title>
     <style>
         body{
+            background-color:rgb(60, 60, 60);
+        }
+        .cn{
+            width:20px;
+            height:20px;
+            background-color:white;
         }
         .container{
             height: 400px;
         }
         form{
             width: 500px;
-            height: 500px;
+            height: 520px;
             margin: auto;
             text-align: center;
             border: 1px solid black;
             border-radius: 10px;
-            background-color: wheat;
+            background-color: orange;
         }
         .button{
             
@@ -26,7 +32,7 @@
         #thong-tin{
             width: 300px;
             height: 30px;
-            margin-top: 30px;
+            margin-bottom:20px;
             border-radius: 5px;
         }
         #gioi-tinh{
@@ -49,35 +55,87 @@
             color: white;
             border-radius: 10px;
         }
+        select{
+            width: 310px;
+            height: 40px;
+            margin:0 0 20px 0;
+            text-align: center;
+            border: 1px solid black;    
+            border-radius: 5px;        
+        }
+        p{
+            margin:0 0 0 100px;
+            text-align:left;
+        }
+        .nhom{
+            width:90%;
+            height:600px;
+            margin:auto;
+            background-color:gray;
+        }
+        footer{
+            margin:20px 0 0 0;
+        }
+        .footer-container{
+            text-align: center;
+            background-color:black;
+            color:white;
+            height:50px;
+            padding:20px 0 0 0;
+        }
+        
     </style>
 </head>
 <body>
-    <h1>Them tai khoan</h1>
+    <div class="nhom">
+     <?php
+        $sql_vaitro = "SELECT * FROM vai_tro";
+        $result_vaitro = mysqli_query($conn, $sql_vaitro);
+    ?>
+    <h1>Thêm tài khoản</h1>
 <div class="container">
     <form action="admin.php?page_layout=themtaikhoan" method="POST">
         <div class="box">
+            <p>Tên đăng nhập</p>
             <input type="text" name="tenDangNhap" id="thong-tin" placeholder="Ten Dang Nhap">
         </div>
         <div class="box">
+            <p>Mật khẩu</p>
             <input type="text" name="matKhau" id="thong-tin"placeholder="Mat Khau">
         </div>
         <div class="box">
+            <p>Email</p>
             <input type="email" name="email" id="thong-tin" placeholder="Email">
         </div>
         <div class="box">
+            <p>Ngày sinh</p>
             <input type="date" name="ngaySinh" id="thong-tin" placeholder="Ngay Sinh">
         </div>
         <div class="box">
+            <p>Số điện thoại</p>
             <input type="text" name="soDienThoai" id="thong-tin" placeholder="So Dien Thoai">
         </div>
         <div class="box">
-            <input type="text" name="vaitro" id="thong-tin" placeholder="Vai tro">
+            <p>Vai trò</p>
+            <select name="vaitro" id="vai_tro">
+                <?php
+                    while($row = mysqli_fetch_array($result_vaitro))
+                    {
+                ?>
+                    <option value="<?php echo $row['id_vai_tro']; ?>">
+                        <?php echo $row['ten_vai_tro']; ?>
+                    </option>
+                <?php
+                    }
+                ?>
+            </select>
         </div>
         <div class="button">
             <button>Thêm</button>
         </div>
     </form>
     <?php
+
         if(isset($_POST['tenDangNhap']) && 
            isset($_POST['matKhau']) && 
            isset($_POST['email']) &&
@@ -104,7 +162,11 @@
 
                 if($result){
 
-                    header("location: admin.php?page_layout=taikhoan");
+                    echo '<script>
+                        window.location.href="admin.php?page_layout=taikhoan";
+                    </script>';
+
+                    exit;
                 }else{
                     echo "Them nguoi dung that bai";
                 }
@@ -115,6 +177,12 @@
             }
         }
     ?>
-</div>
+    </div>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <c>© 2025 Web Truyện | Designed by You</c>
+        </div>
+    </footer>
 </body>
 </html>

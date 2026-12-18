@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['username']) || $_SESSION['vai_tro_id'] !== '1') {
+    header('Location: login.php');
+    exit();
+}
+
+include('connect.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,40 +16,76 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        body{
+            background-color:rgb(60, 60, 60);
+        }
+        .cn{
+            border-radius:10px;
+        }
         ul{
             list-style: none;
             display: flex;
             gap:10px;
-            background-color:blue;
+            background-color:black;
             padding:20px;
         }
 
         a{
             text-decoration:none;
-            color:white;
+            color:red;
         }
+
+        header{
+            width:90%;
+            margin:auto;
+        }
+        .ko{
+            border:1px solid black;
+            border-radius:3px;
+            background-color:red;
+            color:black;
+            padding:5px;
+            margin:0 0 0 750px;
+        }
+        .ok{
+            border:1px solid black;
+            border-radius:3px;
+            background-color:red;
+            color:black;
+            padding:5px;
+        }
+
 
     </style>
 
 </head>
 <body>
-
-    <?php
-        session_start();
-        if(isset($_SESSION['dangnhap'])){
-            header("location: admin.php" && $_SESSION['dangnhap']=="thanhcong");
-        }
-        include 'connect.php';
-    ?>
     <header>
         <nav>
             <ul>
-                <li><a href="admin.php?page_layout=trangchu">Trang Chu</a></li>
-                <li><a href="admin.php?page_layout=taikhoan">Nguoi dung</a></li>
-                <li><a href="admin.php?page_layout=theloai">The loai</a></li>
-                <li><a href="admin.php?page_layout=truyen">Truyen</a></li>
+                <li><a href="index.php?page_layout=taikhoan">Người dùng</a></li>
+                <li><a href="index.php?page_layout=theloai">Thể loại</a></li>
+                <li><a href="index.php?page_layout=truyen">Truyện</a></li>
+                <li><a class="ok" href="index.php?page_layout=dangxuat">Đăng xuất</a></li>
+                <li><Button class="cn" onclick="doichedo()">?</Button></li>
             </ul>
         </nav>
+    <script>
+        var chedo=true;
+        function doichedo(){
+            if(chedo==true){
+                document.getElementsByTagName("body")[0].style="background-color: white";
+                
+                
+                chedo=false;
+            }else{
+                
+                document.getElementsByTagName("body")[0].style="background-color: rgb(60, 60, 60)";
+                
+                chedo=true;
+            }
+        }
+    </script>
     </header>
 
     <?php
@@ -46,9 +93,6 @@
         if(isset($_GET['page_layout'])){
             $page= $_GET['page_layout'];
             switch($page){
-                case'trangchu';
-                    include '../btl/user/hienthi/trangchu.php';
-                    break;
                 case'taikhoan';
                     include '../btl/admin\chucnangchung/nguoidung/taikhoan.php';
                     break;
@@ -85,7 +129,13 @@
                 case'capnhattheloai';
                     include '../btl/admin\chucnangchung/theloai/capnhattheloai.php';
                     break;
-
+                case 'dangxuat':
+                    session_unset();
+                    session_destroy();
+                    echo "<script>
+                        window.location.href = 'login.php';
+                    </script>";
+                
             }
         }
     ?>

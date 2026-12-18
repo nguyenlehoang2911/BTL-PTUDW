@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Trang này dùng để lấy mật khẩu</h1>
+    <h1> ĐÂY LÀ CHỨC NĂNG TÌM KIẾM</h1>
 </body>
 </html>
