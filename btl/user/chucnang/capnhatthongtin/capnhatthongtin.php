@@ -18,7 +18,6 @@
 <form action="user.php?page_layout=capnhatthongtin" method="post">
     <div>
         <p>Tên Đăng Nhập</p>
-        <!-- Input readonly, không cho phép sửa tên đăng nhập -->
         <input name="username" type="text" value=" <?php echo $row['ten_dang_nhap'] ?>" readonly >
     </div>
 

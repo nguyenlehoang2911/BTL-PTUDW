@@ -3,7 +3,6 @@
     $result_loai_truyen = mysqli_query($conn, $sql_loai_truyen);
 
     while ($row = mysqli_fetch_array($result_loai_truyen)) {
-        $tenLoaiTruyen = $row['ten_loai_truyen'];
         $idLoaiTruyen = $row['id_loai_truyen'];
 
         $sql_truyen = "SELECT truyen.*,

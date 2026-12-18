@@ -212,6 +212,9 @@
                     <li class="danhmuc-lienket">
                         <a href="user.php?page_layout=manhua">Manhua</a>
                     </li>
+                    <li class="danhmuc-lienket">
+                        <a href="user.php?page_layout=comic">Comic</a>
+                    </li>
                 </ul>
             </nav>
             <form action="user.php" method="get">
@@ -220,9 +223,7 @@
                         <input class="search-bar" type="text" name="keyword" placeholder="Tìm Kiếm">
                         <input type="submit" value="Tìm Kiếm" class="timkiem">
                      </div>
-                     <!-- value của hidden là do dev đặt dùng để điều hướng -->
-                        <!-- value ở text chính là việc gửi dữ liệu do người dùng nhập vào -->
-                </form>
+            </form>
                 <form>
                     <!-- Chức năng -->
                     <div class="chucnang">
@@ -254,6 +255,9 @@
                     break;
                 case 'manhwa':
                     include "./user/hienthi/manhwa.php";
+                    break;
+                case 'comic':
+                    include "./user/hienthi/comic.php";
                     break;
                 case 'timkiem':
                     include "./user/chucnang/timkiem/timkiem.php";
