@@ -233,6 +233,8 @@
     </header>
      <main class="main-content">
         <?php
+         include 'connect.php';
+
         if(isset($_GET['page_layout'])){
             switch ($_GET['page_layout']) {
                 case 'trangchu':
@@ -251,7 +253,7 @@
                     include "./user/chucnang/timkiem/timkiem.php";
                     break;
                 case 'chitiettruyen':
-                    include "./user/chucnang/chitiettruyen.php";
+                    include "./user/hienthi/chitiettruyen.php";
                     break;
                 case 'thongtin':
                     include "./user/chucnang/thongtin/thongtin.php";
