@@ -242,6 +242,8 @@
     </header>
      <main class="main-content">
         <?php
+         include 'connect.php';
+
         if(isset($_GET['page_layout'])){
             switch ($_GET['page_layout']) {
                 case 'trangchu':
