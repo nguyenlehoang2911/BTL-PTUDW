@@ -1,20 +1,10 @@
 <?php
-/*
-    TRANG CHI TIẾT 1 BỘ TRUYỆN
-*/
 
-// Lấy id từ đường dẫn.
-// (int) ép về số nguyên: nếu ai đó gõ chữ lạ lên đường dẫn thì nó thành 0, tránh lỗi/bị phá SQL.
-// Nếu đường dẫn không có id thì cho id = 0.
-if (isset($_GET['id'])) {
-    $id = (int)$_GET['id'];
-} else {
-    $id = 0;
-}
+// Lấy id từ đường dẫn. (int) ép về số nguyên để an toàn khi đưa vào câu SQL.
+$id = (int)$_GET['id'];
 
 // Lấy thông tin truyện có id đó.
 // Nối thêm bảng the_loai và loai_truyen để lấy TÊN thể loại / TÊN loại truyện
-// (trong bảng truyen chỉ lưu số id của chúng).
 $sql = "SELECT t.*,
                tl.ten_the_loai,
                lt.ten_loai_truyen
@@ -25,23 +15,11 @@ $sql = "SELECT t.*,
 
 $result = mysqli_query($conn, $sql);
 
-// Nếu câu SQL bị lỗi thì in lỗi ra để dễ sửa
-if (!$result) {
-    die("Lỗi SQL: " . mysqli_error($conn));
-}
-
-// Lấy dòng kết quả (chỉ có tối đa 1 dòng vì id là duy nhất)
+// Lấy dòng kết quả (chỉ có 1 dòng vì id là duy nhất)
 $truyen = mysqli_fetch_assoc($result);
-
-// Nếu không tìm thấy truyện thì báo và dừng, không hiển thị gì thêm
-if (!$truyen) {
-    echo "<p>Không tìm thấy truyện.</p>";
-    return; // dừng file này (user.php vẫn vẽ tiếp phần footer)
-}
 ?>
 
 <style>
-    /* Khung chung: cột trái 200px cho ảnh, cột phải chiếm phần còn lại */
     .chitiet {
         display: grid;
         grid-template-columns: 200px 1fr;
@@ -54,12 +32,12 @@ if (!$truyen) {
         width: 200px;
     }
 
-    .chitiet .doctruyen {
+    .chitiet .docngay {
         display: block;
         margin-top: 10px;
         padding: 8px;
         text-align: center;
-        background-color: orangered;
+        background-color: yellow;
         color: black;
         font-weight: bold;
         text-decoration: none;
@@ -78,13 +56,15 @@ if (!$truyen) {
         border-bottom: 1px solid #444;
         font-size: 14px;
     }
+
 </style>
 
 <div class="chitiet">
 
+    <!-- Cột trái: ảnh poster + nút đọc truyện -->
     <div>
         <img class="poster" src="<?php echo $truyen['poster']; ?>" alt="">
-        <a class="doctruyen" href="<?php echo $truyen['duong_dan']; ?>" target="_blank">Đọc truyện</a>
+        <a class="docngay" href="<?php echo $truyen['duong_dan']; ?>" target="_blank">Đọc truyện</a>
     </div>
 
     <!-- Cột phải: tên truyện, rồi mỗi thông tin 1 dòng gồm nhãn (b) + giá trị (span) -->
